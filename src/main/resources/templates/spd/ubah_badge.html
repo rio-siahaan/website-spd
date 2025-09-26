@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<div th:replace="spd/fragments/menu :: head"></div>
+
+<body>
+
+<div th:replace="spd/fragments/menu :: header"></div>
+<div th:replace="spd/fragments/menu :: aside"></div>
+
+
+<main id="main" class="main">
+
+    <div class="pagetitle">
+        <h1>Pengembalian Badge</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                <li class="breadcrumb-item active">Pengembalian Badge</li>
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+
+
+    <!-- Advanced Form Elements -->
+    <div class="card">
+        <div class="card-body">
+            <div class="card-title">Ubah Status Badge Mahasiswa</div>
+            <form method="POST" th:action="@{/staff/pengembalian}" th:object="${pelanggaran}">
+                <div class="row mb-3">
+                    <div class="col-sm-10">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.id}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.kategori}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.hari}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.pelapor}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.tingkat}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.kelas}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.nim}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.nama}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.jenisPelanggaran}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.poin}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.createdAt}">
+                        <input type="hidden" class="form-control" th:field="${pelanggaran.updatedAt}">
+                        <div class="form-floating mb-3">
+                            <div class="row mb-3">
+                                <select id="inputState" class="form-select" name="statusBadge">
+                                    <option selected value="Sudah Kembali">Sudah Kembali</option>
+                                    <option value="Belum Kembali">Belum Kembali</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-10">
+                    <button type="submit" class="btn btn-primary">Ubah Sekarang</button>
+                </div>
+            </form><!-- End General Form Elements -->
+        </div>
+    </div>
+
+
+</main><!-- End #main -->
+
+<!-- ======= Footer ======= -->
+
+<div th:replace="spd/fragments/menu :: footer"></div>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Vendor JS Files -->
+<script src="/vendor/apexcharts/apexcharts.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/chart.js/chart.umd.js"></script>
+<script src="/vendor/echarts/echarts.min.js"></script>
+<script src="/vendor/quill/quill.min.js"></script>
+<script src="/vendor/simple-datatables/simple-datatables.js"></script>
+<script src="/vendor/tinymce/tinymce.min.js"></script>
+<script src="/vendor/php-email-form/validate.js"></script>
+
+<!-- Template Main JS File -->
+<script src="/js/main.js"></script>
+
+</body>
+
+</html>

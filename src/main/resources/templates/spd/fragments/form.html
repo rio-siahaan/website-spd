@@ -1,0 +1,135 @@
+<section class="section dashboard">
+    <div class="row">
+
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tambah Pelanggaran</h5>
+
+                    <!-- Advanced Form Elements -->
+                    <form method="POST" th:action="@{/staff/pelanggaran}" th:object="${pelanggaran}">
+                        <div class="row mb-3">
+                            <div class="col-sm-10">
+                                <input type="hidden" class="form-control" name="statusBadge" value="Belum Kembali">
+                                <input type="hidden" class="form-control" name="kategori" value="Minggu Disiplin">
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="floatingSelect" aria-label="Floating label select example" name="hari" required>
+                                        <option selected value="Senin">Senin</option>
+                                        <option value="Selasa">Selasa</option>
+                                        <option value="Rabu">Rabu</option>
+                                        <option value="Kamis">Kamis</option>
+                                        <option value="Jumat">Jumat</option>
+                                    </select>
+                                    <label for="floatingSelect">Hari</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingInput" placeholder="Nama Pelapor" name="pelapor" required>
+                                    <label for="floatingInput">Nama Pelapor</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="floatingSelect" aria-label="Floating label select example" name="tingkat" required>
+                                        <option selected value="Tingkat 1">I</option>
+                                        <option value="Tingkat 2">II</option>
+                                        <option value="Tingkat 3">III</option>
+                                        <option value="Tingkat 4">IV</option>
+                                    </select>
+                                    <label for="floatingSelect">Tingkat</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingInput" placeholder="Kelas" name="kelas" th:field="${pelanggaran.kelas}" required>
+                                    <label for="floatingInput">Kelas</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingInput" placeholder="NIM" name="nim" required>
+                                    <label for="floatingInput">NIM</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingPassword" placeholder="Nama" name="nama" required>
+                                    <label for="floatingPassword">Nama Mahasiswa</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingPassword" placeholder="Jenis Pelanggaran" name="jenisPelanggaran" required>
+                                    <label for="floatingPassword">Jenis Pelanggaran</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="number" class="form-control" id="inputNumber" name="poin" required>
+                                    <label for="inputNumber">Poin Pelanggaran</label>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Catat Pelanggaran</button>
+                        </div>
+                    </form><!-- End General Form Elements -->
+
+                </div>
+            </div>
+        </div><!-- End Left side columns -->
+
+        <!-- Right side columns -->
+        <div class="col-lg-4">
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Daftar Poin</h5>
+
+                    <div class="activity">
+
+                        <div class="activity-item d-flex">
+                            <div class="activite-label">3</div>
+                            <i class='bi bi-circle-fill activity-badge text-success align-self-start'></i>
+                            <div class="activity-content">
+                                Pelanggaran<span class="fw-bold text-dark"> Ringan</span>
+                                <p>(Pemakaian PDA, Terlambat Apel, Make Up, Vandalisme)</p>
+                            </div>
+                        </div>
+                        <div class="activity-item d-flex">
+                            <div class="activite-label">5</div>
+                            <i class='bi bi-circle-fill activity-badge text-warning align-self-start'></i>
+                            <div class="activity-content">
+                                Pelanggaran<span class="fw-bold text-dark"> Ringan</span>
+                                <p>(Memakai Jaket, Rambut dan lainnya, Merokok, Memakai Aksesoris, Pakaian Dinas tidak sesuai)</p>
+                            </div>
+                        </div>
+                        <div class="activity-item d-flex">
+                            <div class="activite-label">10</div>
+                            <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                            <div class="activity-content">
+                                Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                <p>(Tidak hadir kuliah, Pakai identitas orang lain, Pakai prasarana tanpa izin, Tidak Sopan)</p>
+                            </div>
+                        </div>
+                        <div class="activity-item d-flex">
+                            <div class="activite-label">12</div>
+                            <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                            <div class="activity-content">
+                                Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                <p>(Tidak Ikut Apel)</p>
+                            </div>
+                        </div>
+                        <div class="activity-item d-flex">
+                            <div class="activite-label">15</div>
+                            <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                            <div class="activity-content">
+                                Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                <p>(Memalsukan tanda tangan)</p>
+                            </div>
+                        </div>
+
+
+
+
+                        <!-- End activity item-->
+
+                    </div>
+
+                </div>
+            </div><!-- End Recent Activity -->
+        </div><!-- End Right side columns -->
+
+    </div>
+</section>

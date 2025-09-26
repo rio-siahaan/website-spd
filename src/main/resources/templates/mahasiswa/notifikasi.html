@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<div th:replace="mahasiswa/fragments/menu :: head"></div>
+
+<body>
+
+<!-- ======= Header ======= -->
+<header id="header" class="header fixed-top d-flex align-items-center">
+
+  <div class="d-flex align-items-center justify-content-between">
+    <a href="/" class="logo d-flex align-items-center">
+      <img src="  /img/logo.png" alt="Logo SPD">
+      <span class="d-none d-sm-block ms-3">SPD</span>
+    </a>
+    <i class="bi bi-list toggle-sidebar-btn"></i>
+  </div><!-- End Logo -->
+
+<!--  <div class="search-bar">-->
+<!--    <form class="search-form d-flex align-items-center" method="POST" action="#">-->
+<!--      <input type="text" name="query" placeholder="Search" title="Enter search keyword">-->
+<!--      <button type="submit" title="Search"><i class="bi bi-search"></i></button>-->
+<!--    </form>-->
+<!--  </div>&lt;!&ndash; End Search Bar &ndash;&gt;-->
+
+  <nav class="header-nav ms-auto">
+    <ul class="d-flex align-items-center">
+
+      <li class="nav-item d-block d-lg-none">
+        <a class="nav-link nav-icon search-bar-toggle " href="#">
+          <i class="bi bi-search"></i>
+        </a>
+      </li><!-- End Search Icon-->
+
+      </li><!-- End Notification Nav -->
+
+
+      <li class="nav-item dropdown pe-3">
+
+        <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+          <i class='bx bxs-user me-2'></i>
+          <span class="d-none d-md-block dropdown-toggle ps-2" th:text="${user.nama}"></span>
+        </a><!-- End Profile Iamge Icon -->
+
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+          <li class="dropdown-header">
+            <h6 th:text="${user.nama}"></h6>
+            <span>Mahasiswa</span>
+          </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center" th:href="@{/logout}">
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+
+        </ul><!-- End Profile Dropdown Items -->
+      </li><!-- End Profile Nav -->
+
+    </ul>
+  </nav><!-- End Icons Navigation -->
+
+</header><!-- End Header -->
+<!-- ======= Sidebar ======= -->
+<aside id="sidebar" class="sidebar">
+
+  <ul class="sidebar-nav" id="sidebar-nav">
+
+    <li class="nav-item">
+      <a class="nav-link " href="/user/">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+      </a>
+    </li><!-- End Dashboard Nav -->
+    <li class="nav-item">
+      <a class="nav-link " href="/user/peraturan">
+        <i class='bx bxs-book'></i>
+        <span>Peraturan Kampus</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a th:href="@{/user/notifikasi/{nim}(nim=${user.nim})}" class="nav-link">
+          <i class='bx bx-table' ></i>
+          <span>Daftar Pelanggaran Anda</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" th:href="@{/logout}">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span>Logout</span>
+      </a>
+    </li><!-- End Login Page Nav -->
+    <!-- End Blank Page Nav -->
+
+  </ul>
+
+</aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+    <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Daftar Pelanggaran Anda</h5>
+
+          <!-- List group with custom content -->
+          <ul class="list-group" th:each="poin : ${poins}">
+            <li class="list-group-item d-flex justify-content-between align-items-start">
+              <div class="ms-2 me-auto" >
+                <div class="fw-bold">Anda melakukan pelanggaran berupa </div>
+                <div th:text="${poin.jenisPelanggaran}"></div>
+              </div>
+              <span class="badge bg-primary rounded-pill" th:text="${poin.poin}"></span>
+            </li>
+        </ul><!-- End with custom content -->
+
+        </div>
+      </div>
+  </main>
+
+<!-- ======= Footer ======= -->
+<div th:replace="mahasiswa/fragments/menu :: footer"></div>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="/vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/chart.js/chart.umd.js"></script>
+  <script src="/vendor/echarts/echarts.min.js"></script>
+  <script src="/vendor/quill/quill.min.js"></script>
+  <script src="/vendor/simple-datatables/simple-datatables.js"></script>
+  <script src="/vendor/tinymce/tinymce.min.js"></script>
+  <script src="/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="/js/main.js"></script>
+
+</body>
+
+</html>

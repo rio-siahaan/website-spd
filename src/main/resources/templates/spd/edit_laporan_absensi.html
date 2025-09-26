@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<div th:replace="spd/fragments/menu :: head"></div>
+
+<body>
+
+<div th:replace="spd/fragments/menu :: header"></div>
+<div th:replace="spd/fragments/menu :: aside"></div>
+
+
+<main id="main" class="main">
+
+    <div class="pagetitle">
+        <h1>Edit Laporan Absensi</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Laporan Pelanggaran</a></li>
+                <li class="breadcrumb-item active">Edit Laporan Inspeksi</li>
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section dashboard">
+        <div class="row">
+
+            <!-- Left side columns -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Laporan Pelanggaran</h5>
+
+                        <!-- Advanced Form Elements -->
+                        <form method="post" th:action="@{/staff/pelanggaran/ketidakhadiranApel}" th:object="${tidakHadir}">
+                            <div class="row mb-3">
+                                <div class="col-sm-10">
+                                    <input type="hidden" class="form-control" th:field="${tidakHadir.id}">
+                                    <input type="hidden" class="form-control" th:field="${tidakHadir.updatedAt}">
+                                    <input type="hidden" class="form-control" th:field="${tidakHadir.createdAt}">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="floatingSelect" aria-label="Floating label select example" name="tingkat" required>
+                                            <option selected th:value="${tidakHadir.tingkat}"></option>
+                                            <option value="I">Apel Tingkat I</option>
+                                            <option value="II">Apel Tingkat II</option>
+                                            <option value="III">Apel Tingkat III</option>
+                                            <option value="IV">Apel Tingkat IV</option>
+                                        </select>
+                                        <label for="floatingSelect">Nama Kegiatan</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input th:field="${tidakHadir.nim}" type="text" class="form-control" id="floatingInput" placeholder="NIM" name="nim" required>
+                                        <label for="floatingInput">NIM</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input th:field="${tidakHadir.kelas}" type="text" class="form-control" id="floatingInput" placeholder="Kelas" name="kelas" required>
+                                        <label for="floatingInput">Kelas</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input th:field="${tidakHadir.nama}" type="text" class="form-control" id="floatingPassword" placeholder="Nama" name="nama" required>
+                                        <label for="floatingPassword">Nama</label>
+                                    </div>
+                                    <fieldset class="row mb-3">
+                                        <legend class="col-form-label col-sm-4 pt-0">Keterangan</legend>
+                                        <div class="col-sm-10 d-flex justify-content-start gap-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="keterangan" id="gridRadios1" value="Izin" checked>
+                                                <label class="form-check-label" for="gridRadios1">
+                                                    Izin
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="keterangan" id="gridRadios2" value="Sakit">
+                                                <label class="form-check-label" for="gridRadios2">
+                                                    Sakit
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="keterangan" id="gridRadios2" value="Tanpa Keterangan">
+                                                <label class="form-check-label" for="gridRadios2">
+                                                    Tanpa Keterangan
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset class="row mb-3">
+                                        <legend class="col-form-label col-sm-4 pt-0">Bukti</legend>
+                                        <div class="col-sm-10 d-flex justify-content-start gap-3" >
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="bukti" id="gridRadios1" value="Terlampir" checked>
+                                                <label class="form-check-label" for="gridRadios1">
+                                                    Terlampir
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="bukti" id="gridRadios2" value="Tidak Ada">
+                                                <label class="form-check-label" for="gridRadios2">
+                                                    Tidak Ada
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-10">
+                                <button type="submit" class="btn btn-primary">Buat Laporan</button>
+                            </div>
+                        </form><!-- End General Form Elements -->
+                    </div>
+                </div>
+            </div><!-- End Left side columns -->
+
+            <!-- Right side columns -->
+            <div class="col-lg-4">
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Daftar Poin</h5>
+
+                        <div class="activity">
+
+                            <div class="activity-item d-flex">
+                                <div class="activite-label">3</div>
+                                <i class='bi bi-circle-fill activity-badge text-success align-self-start'></i>
+                                <div class="activity-content">
+                                    Pelanggaran<span class="fw-bold text-dark"> Ringan</span>
+                                    <p>(Pemakaian PDA, Terlambat Apel, Make Up, Vandalisme)</p>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activite-label">5</div>
+                                <i class='bi bi-circle-fill activity-badge text-warning align-self-start'></i>
+                                <div class="activity-content">
+                                    Pelanggaran<span class="fw-bold text-dark"> Ringan</span>
+                                    <p>(Memakai Jaket, Rambut dan lainnya, Merokok, Memakai Aksesoris, Pakaian Dinas tidak sesuai)</p>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activite-label">10</div>
+                                <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                                <div class="activity-content">
+                                    Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                    <p>(Tidak hadir kuliah, Pakai identitas orang lain, Pakai prasarana tanpa izin, Tidak Sopan)</p>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activite-label">12</div>
+                                <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                                <div class="activity-content">
+                                    Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                    <p>(Tidak Ikut Apel)</p>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activite-label">15</div>
+                                <i class='bi bi-circle-fill activity-badge text-danger align-self-start'></i>
+                                <div class="activity-content">
+                                    Pelanggaran<span class="fw-bold text-dark"> Sedang</span>
+                                    <p>(Memalsukan tanda tangan)</p>
+                                </div>
+                            </div>
+
+
+
+
+                            <!-- End activity item-->
+
+                        </div>
+
+                    </div>
+                </div><!-- End Recent Activity -->
+            </div><!-- End Right side columns -->
+
+        </div>
+    </section>
+
+</main><!-- End #main -->
+
+<!-- ======= Footer ======= -->
+
+<div th:replace="spd/fragments/menu :: footer"></div>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Vendor JS Files -->
+<script src="/vendor/apexcharts/apexcharts.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/chart.js/chart.umd.js"></script>
+<script src="/vendor/echarts/echarts.min.js"></script>
+<script src="/vendor/quill/quill.min.js"></script>
+<script src="/vendor/simple-datatables/simple-datatables.js"></script>
+<script src="/vendor/tinymce/tinymce.min.js"></script>
+<script src="/vendor/php-email-form/validate.js"></script>
+
+<!-- Template Main JS File -->
+<script src="/js/main.js"></script>
+
+</body>
+
+</html>
